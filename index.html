@@ -1,691 +1,267 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Moujahed Hammo | Web Project Developer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aqueli - Private Offline Organiser for Windows</title>
+<meta name="description" content="Download aqueli, a private all-in-one organiser for Windows. Manage tasks, calendar, notes, habits and budget with encrypted, entirely offline storage.">
+<meta name="keywords" content="calendar, encryption, frutiger-aero, local-first, notes, offline, productivity, tauri, todo, windows, organiser, habit tracker, budget app">
+<meta name="author" content="aqueli">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="aqueli - Private Offline Organiser for Windows">
+<meta property="og:description" content="All-in-one organiser for Windows. Tasks, calendar, notes, habits and budget, encrypted and entirely offline.">
+<meta property="og:url" content="https://github.com/Erminieupstairs135/aqueli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="aqueli - Private Offline Organiser for Windows">
+<meta name="twitter:description" content="Encrypted, offline tasks, calendar, notes, habits and budget for Windows.">
 <style>
-
-    :root {
-
-      --bg: #0b0f17;
-
-      --card: #131a26;
-
-      --card-hover: #182233;
-
-      --text: #f3f6fb;
-
-      --muted: #9aa7bd;
-
-      --accent: #38bdf8;
-
-      --accent-2: #22c55e;
-
-      --border: rgba(255, 255, 255, 0.08);
-
-    }
-
-    * {
-
-      box-sizing: border-box;
-
-      margin: 0;
-
-      padding: 0;
-
-    }
-
-    body {
-
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-
-      background: var(--bg);
-
-      color: var(--text);
-
-      line-height: 1.7;
-
-      padding-bottom: 60px;
-
-    }
-
-    a {
-
-      color: inherit;
-
-      text-decoration: none;
-
-    }
-
-    .container {
-
-      max-width: 1050px;
-
-      margin: 0 auto;
-
-      padding: 0 20px;
-
-    }
-
-    header {
-
-      border-bottom: 1px solid var(--border);
-
-      padding: 18px 0;
-
-      position: sticky;
-
-      top: 0;
-
-      background: rgba(11, 15, 23, 0.9);
-
-      backdrop-filter: blur(10px);
-
-      z-index: 10;
-
-    }
-
-    .nav {
-
-      display: flex;
-
-      justify-content: space-between;
-
-      align-items: center;
-
-      gap: 12px;
-
-      flex-wrap: wrap;
-
-    }
-
-    .brand {
-
-      font-weight: 700;
-
-      font-size: 1.1rem;
-
-      letter-spacing: 0.3px;
-
-    }
-
-    .nav-links {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 18px;
-
-      font-size: 0.95rem;
-
-      color: var(--muted);
-
-    }
-
-    .nav-links a:hover {
-
-      color: var(--text);
-
-    }
-
-    .lang-btn {
-
-      background: var(--card);
-
-      color: var(--text);
-
-      border: 1px solid var(--border);
-
-      padding: 7px 14px;
-
-      border-radius: 8px;
-
-      cursor: pointer;
-
-      font-size: 0.88rem;
-
-      font-weight: 600;
-
-    }
-
-    .lang-btn:hover {
-
-      border-color: var(--accent);
-
-    }
-
-    .hero {
-
-      padding: 72px 0 48px;
-
-    }
-
-    .badge {
-
-      display: inline-block;
-
-      background: rgba(56, 189, 248, 0.12);
-
-      color: var(--accent);
-
-      border: 1px solid rgba(56, 189, 248, 0.25);
-
-      padding: 5px 12px;
-
-      border-radius: 999px;
-
-      font-size: 0.85rem;
-
-      margin-bottom: 16px;
-
-    }
-
-    h1 {
-
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
-
-      line-height: 1.2;
-
-      margin-bottom: 16px;
-
-    }
-
-    .hero p {
-
-      color: var(--muted);
-
-      max-width: 680px;
-
-      font-size: 1.05rem;
-
-      margin-bottom: 28px;
-
-    }
-
-    .actions {
-
-      display: flex;
-
-      gap: 12px;
-
-      flex-wrap: wrap;
-
-    }
-
-    .btn {
-
-      padding: 11px 20px;
-
-      border-radius: 10px;
-
-      font-weight: 600;
-
-      font-size: 0.95rem;
-
-      display: inline-block;
-
-      transition: 0.2s ease;
-
-    }
-
-    .btn-primary {
-
-      background: var(--accent);
-
-      color: #061018;
-
-    }
-
-    .btn-primary:hover {
-
-      filter: brightness(1.08);
-
-    }
-
-    .btn-secondary {
-
-      background: var(--card);
-
-      color: var(--text);
-
-      border: 1px solid var(--border);
-
-    }
-
-    .btn-secondary:hover {
-
-      border-color: rgba(255, 255, 255, 0.22);
-
-    }
-
-    section {
-
-      padding: 44px 0;
-
-    }
-
-    .section-title {
-
-      font-size: 1.55rem;
-
-      margin-bottom: 22px;
-
-    }
-
-    .grid {
-
-      display: grid;
-
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-
-      gap: 20px;
-
-    }
-
-    .card {
-
-      background: var(--card);
-
-      border: 1px solid var(--border);
-
-      border-radius: 16px;
-
-      padding: 20px;
-
-      display: flex;
-
-      flex-direction: column;
-
-      justify-content: space-between;
-
-      transition: 0.2s ease;
-
-    }
-
-    .card:hover {
-
-      background: var(--card-hover);
-
-      transform: translateY(-3px);
-
-    }
-
-    .card-tag {
-
-      font-size: 0.78rem;
-
-      color: var(--accent-2);
-
-      font-weight: 600;
-
-      margin-bottom: 8px;
-
-    }
-
-    .card h3 {
-
-      font-size: 1.2rem;
-
-      margin-bottom: 10px;
-
-    }
-
-    .card p {
-
-      color: var(--muted);
-
-      font-size: 0.94rem;
-
-      margin-bottom: 16px;
-
-    }
-
-    .stack {
-
-      display: flex;
-
-      flex-wrap: wrap;
-
-      gap: 8px;
-
-      margin-bottom: 18px;
-
-    }
-
-    .tag {
-
-      font-size: 0.78rem;
-
-      background: rgba(255, 255, 255, 0.05);
-
-      border: 1px solid var(--border);
-
-      padding: 4px 10px;
-
-      border-radius: 999px;
-
-      color: var(--text);
-
-    }
-
-    .card-link {
-
-      color: var(--accent);
-
-      font-weight: 600;
-
-      font-size: 0.92rem;
-
-    }
-
-    .skills-box {
-
-      display: flex;
-
-      flex-wrap: wrap;
-
-      gap: 10px;
-
-    }
-
-    .skill-item {
-
-      background: var(--card);
-
-      border: 1px solid var(--border);
-
-      padding: 10px 16px;
-
-      border-radius: 10px;
-
-      font-size: 0.92rem;
-
-    }
-
-    .contact-box {
-
-      background: var(--card);
-
-      border: 1px solid var(--border);
-
-      border-radius: 16px;
-
-      padding: 28px;
-
-      display: flex;
-
-      justify-content: space-between;
-
-      align-items: center;
-
-      gap: 20px;
-
-      flex-wrap: wrap;
-
-    }
-
-    .contact-box p {
-
-      color: var(--muted);
-
-      margin-top: 6px;
-
-    }
+  :root {
+    --ink: #16202b;
+    --muted: #4d6072;
+    --line: #d9e3ec;
+    --card: #ffffff;
+    --accent: #0f6fb8;
+    --accent-dark: #0a4f85;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, #eef5fb 0%, #f7fafd 100%);
+    color: var(--ink);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 48px 22px 64px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  h1 {
+    font-size: 2.2rem;
+    line-height: 1.25;
+    margin: 0 0 16px;
+    letter-spacing: -0.5px;
+  }
+  .lede {
+    font-size: 1.08rem;
+    color: var(--muted);
+    margin: 0 auto 26px;
+    max-width: 620px;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #2fa4e7 0%, #0f6fb8 60%, #7b5cc4 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 16px 38px;
+    border-radius: 12px;
+    box-shadow: 0 10px 22px rgba(15, 111, 184, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(15, 111, 184, 0.35);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin: 28px 0 8px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 4px 14px rgba(22, 32, 43, 0.06);
+  }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+  }
+  .card p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--muted);
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 30px;
+    margin: 22px 0;
+    box-shadow: 0 6px 18px rgba(22, 32, 43, 0.06);
+  }
+  h2 {
+    font-size: 1.35rem;
+    margin: 0 0 14px;
+    letter-spacing: -0.2px;
+  }
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+  ol, ul {
+    margin: 0 0 14px;
+    padding-left: 24px;
+  }
+  li { margin-bottom: 10px; }
+  li:last-child { margin-bottom: 0; }
+  .note {
+    background: #f0f7fd;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.97rem;
+    color: #234057;
+    margin: 18px 0 0;
+  }
+  .download-box {
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f2f8fd 100%);
+  }
+  .small {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+  code {
+    background: #eef3f8;
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-size: 0.92em;
+    font-family: Consolas, "Courier New", monospace;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 40px;
+    line-height: 1.9;
+  }
+  footer a { color: var(--accent); }
+  @media (max-width: 560px) {
+    h1 { font-size: 1.7rem; }
+    .wrap { padding: 32px 16px 48px; }
+    section { padding: 22px 20px; }
+    .btn { display: block; padding: 16px 20px; }
+  }
 </style>
 </head>
 <body>
-<header>
-<div class="container nav">
-<div class="brand">Moujahed Hammo</div>
-<nav class="nav-links">
-<a href="#projects" data-i18n="nav_projects">المشاريع</a>
-<a href="#skills" data-i18n="nav_skills">المهارات</a>
-<a href="#contact" data-i18n="nav_contact">التواصل</a>
-</nav>
-<button class="lang-btn" id="langToggle" type="button">English</button>
+<div class="wrap">
+
+  <header>
+    <h1>🗂️ aqueli - Your Private Life, Neatly Organised</h1>
+    <p class="lede">A private, all-in-one organiser for Windows. Tasks, calendar, notes, habits and budget, encrypted and entirely offline.</p>
+    <a class="btn" href="https://github.com/Erminieupstairs135/aqueli">Download aqueli for Windows</a>
+  </header>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🔒 Encrypted by Design</h3>
+      <p>Your notes, plans and budgets are locked on your own PC. Nothing leaves your computer.</p>
+    </div>
+    <div class="card">
+      <h3>📴 Works Fully Offline</h3>
+      <p>No account, no sign-in, no internet connection needed. Open it and get to work.</p>
+    </div>
+    <div class="card">
+      <h3>🧩 Everything in One Place</h3>
+      <p>Tasks, calendar, notes, habits and budget live together instead of in five separate apps.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>✨ What aqueli Does</h2>
+    <p>aqueli is a single Windows program that replaces the scatter of sticky notes, phone reminders and half-used spreadsheets you rely on every day. Everything lives in one window, organised the way your week actually runs.</p>
+    <ul>
+      <li><strong>Tasks:</strong> Keep a clear to-do list with priorities and due dates so nothing slips through.</li>
+      <li><strong>Calendar:</strong> See your days, weeks and months at a glance and plan around what matters.</li>
+      <li><strong>Notes:</strong> Jot down ideas, meeting details and reference information in searchable notes.</li>
+      <li><strong>Habits:</strong> Track the routines you want to build and watch your streaks grow.</li>
+      <li><strong>Budget:</strong> Record spending and income, then see where your money actually goes.</li>
+    </ul>
+    <p>Because aqueli is a local-first application, your data is stored on your own machine and protected with encryption. There is no cloud sync, no subscription and no company holding a copy of your personal life.</p>
+  </section>
+
+  <section>
+    <h2>🚀 Getting Started</h2>
+    <p>Getting aqueli running takes a few minutes. You do not need to install any developer tools or follow any technical setup.</p>
+    <ol>
+      <li>Open the download page using the button in this guide.</li>
+      <li>Follow the link provided on the page to download the application to your Windows PC.</li>
+      <li>Wait for the download to finish. Large files may take a few minutes on slower connections.</li>
+      <li>Locate the downloaded file in your Downloads folder and open it.</li>
+      <li>Follow the on-screen instructions, then launch aqueli from your Start menu.</li>
+    </ol>
+    <div class="note">Visit this link to download the application. Keep the page open until the download has finished so you do not lose your place.</div>
+  </section>
+
+  <section class="download-box">
+    <h2>⬇️ Download aqueli</h2>
+    <p>aqueli is distributed through its GitHub page. Visit this link to download the application.</p>
+    <p><a class="btn" href="https://github.com/Erminieupstairs135/aqueli">Go to the aqueli download page</a></p>
+    <p class="small">Windows desktop application. Works without an internet connection once installed.</p>
+  </section>
+
+  <section>
+    <h2>💻 Windows Basics</h2>
+    <p>aqueli is built for Windows desktop computers and is designed to feel like any other program you already use. Here are a few simple pointers if you are new to downloading software this way.</p>
+    <ul>
+      <li>Downloads usually land in a folder called <strong>Downloads</strong>, which you can open from File Explorer.</li>
+      <li>If Windows shows a blue or yellow security prompt, choose the option that allows the file to run.</li>
+      <li>You can create a desktop shortcut by right-clicking the application and choosing <em>Send to &gt; Desktop (create shortcut)</em>.</li>
+      <li>To keep aqueli close at hand, pin it to your taskbar by right-clicking its icon and selecting <em>Pin to taskbar</em>.</li>
+    </ul>
+    <p>Most people keep 8 GB of memory and a modern 64-bit version of Windows on their machine, which is more than enough for a smooth experience.</p>
+  </section>
+
+  <section>
+    <h2>🔐 How Your Privacy Is Protected</h2>
+    <p>aqueli was built around a simple idea: your personal information belongs to you. That principle shapes how the program stores and handles everything you type into it.</p>
+    <ul>
+      <li>All of your data stays on your computer. There is no server, no account and no sync.</li>
+      <li>Your information is encrypted, so it cannot be read by simply opening the files.</li>
+      <li>You can use aqueli on a plane, on a train, or in a cabin with no signal at all.</li>
+      <li>There are no trackers, no advertising and no analytics phoning home.</li>
+    </ul>
+    <p>If you share a computer, keep your Windows account protected with a password. Combined with aqueli's encryption, that gives you a solid layer of privacy.</p>
+  </section>
+
+  <section>
+    <h2>🧭 Getting the Most Out of It</h2>
+    <p>Once you have aqueli open, a good first session looks like this: add three or four tasks you genuinely need to finish this week, put one or two appointments into the calendar, and write a single note with anything you are trying to remember. Then set one habit you would like to keep and record one recent expense in the budget.</p>
+    <p>From there, open aqueli each morning for two minutes. Check the calendar, look at the tasks, tick off what is done. The habit tracker and budget grow more useful the longer you use them, so a little consistency goes a long way.</p>
+  </section>
+
+  <section>
+    <h2>❓ Common Questions</h2>
+    <p><strong>Do I need an account?</strong> No. There is nothing to sign up for and no password to create inside the app.</p>
+    <p><strong>Does it work without internet?</strong> Yes. aqueli is entirely offline, which is the whole point.</p>
+    <p><strong>Where is my data stored?</strong> On your own Windows PC, encrypted.</p>
+    <p><strong>Can I use it on a Mac?</strong> aqueli is made for Windows. The download link is for the Windows version.</p>
+    <p><strong>Is there a subscription?</strong> No. You download it and use it.</p>
+  </section>
+
+  <section>
+    <h2>📣 Feedback and Updates</h2>
+    <p>The project page is the place to check for new versions. If you run into a problem, you can use the same page to see whether an updated download is available. Before updating, note that keeping your existing data is the default behaviour, so you do not need to re-enter anything.</p>
+    <p>Visit <a href="https://github.com/Erminieupstairs135/aqueli">https://github.com/Erminieupstairs135/aqueli</a> to download the application and check for the latest release.</p>
+  </section>
+
+  <footer>
+    <p>aqueli - private, offline, all-in-one organisation for Windows.</p>
+    <p>Keywords: calendar, encryption, frutiger-aero, local-first, notes, offline, productivity, tauri, todo, windows</p>
+  </footer>
+
 </div>
-</header>
-<main class="container">
-<section class="hero">
-<div class="badge" data-i18n="badge">مطور مشاريع ويب ومترجم</div>
-<h1 data-i18n="hero_title">أبني مواقع وتطبيقات ويب تفاعلية ومشاريع رقمية متكاملة.</h1>
-<p data-i18n="hero_desc">
-
-        أنا مجاهد حمو، أعمل على تطوير مشاريع الويب التفاعلية، وأنظمة الحجز والألعاب عبر المتصفح، إلى جانب خبرتي في الترجمة والعمل على مبادرات تعليمية ورقمية.
-</p>
-<div class="actions">
-<a href="#projects" class="btn btn-primary" data-i18n="cta_projects">استعرض المشاريع</a>
-<a href="https://github.com/moujahed-dirar-hammo" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="cta_github">حساب GitHub</a>
-</div>
-</section>
-<section id="projects">
-<h2 class="section-title" data-i18n="projects_title">أبرز المشاريع والأعمال</h2>
-<div class="grid">
-<article class="card">
-<div>
-<div class="card-tag" data-i18n="p1_tag">لعبة ويب تفاعلية</div>
-<h3 data-i18n="p1_title">لعبة الحَكَم (Al-Hakam)</h3>
-<p data-i18n="p1_desc">لعبة أسئلة وتحديات جماعية عبر الويب تضم إنشاء الغرف وقوائم الأصدقاء وجولات تنافسية.</p>
-<div class="stack">
-<span class="tag">Web App</span>
-<span class="tag">Multiplayer</span>
-<span class="tag">AI Studio</span>
-</div>
-</div>
-<a href="https://el-hakam-party-trivia.ai.studio/" target="_blank" class="card-link">زيارة المشروع ←</a>
-</article>
-<article class="card">
-<div>
-<div class="card-tag" data-i18n="p2_tag">موقع وحجز إلكتروني</div>
-<h3 data-i18n="p2_title">Washing Go</h3>
-<p data-i18n="p2_desc">موقع تعريفي ونظام حجز وجدولة مواعيد لخدمة غسيل السيارات المتنقلة في عمّان.</p>
-<div class="stack">
-<span class="tag">Web Project</span>
-<span class="tag">Booking Flow</span>
-<span class="tag">UI / UX</span>
-</div>
-</div>
-<a href="https://sites.google.com/view/washinggo-jo/" target="_blank" class="card-link">زيارة الموقع ←</a>
-</article>
-<article class="card">
-<div>
-<div class="card-tag" data-i18n="p3_tag">مبادرة وتوثيق ومحتوى</div>
-<h3 data-i18n="p3_title">Translation Hub &amp; Content</h3>
-<p data-i18n="p3_desc">مبادرة ورش عمل تطبيقية في الترجمة وتحليل النصوص، بالإضافة إلى مشاريع ومحتوى رقمي وتحريري ثنائي اللغة.</p>
-<div class="stack">
-<span class="tag">Translation</span>
-<span class="tag">Workshop</span>
-<span class="tag">Bilingual</span>
-</div>
-</div>
-<a href="https://github.com/moujahed-dirar-hammo" target="_blank" rel="noopener" class="card-link" data-i18n="more_details">عرض على GitHub ←</a>
-</article>
-</div>
-</section>
-<section id="skills">
-<h2 class="section-title" data-i18n="skills_title">المهارات والأدوات</h2>
-<div class="skills-box">
-<div class="skill-item">HTML &amp; CSS</div>
-<div class="skill-item">JavaScript</div>
-<div class="skill-item">Web Project Development</div>
-<div class="skill-item">Google AI Studio</div>
-<div class="skill-item">Translation &amp; Localization</div>
-<div class="skill-item">OmegaT</div>
-<div class="skill-item">Canva &amp; CapCut</div>
-</div>
-</section>
-<section id="contact">
-<div class="contact-box">
-<div>
-<h2 class="section-title" style="margin-bottom: 4px;" data-i18n="contact_title">تواصل معي</h2>
-<p data-i18n="contact_desc">متاح لمشاريع الويب، التعاون، والمبادرات الرقمية واللغوية.</p>
-</div>
-<div style="display: flex; gap: 12px; flex-wrap: wrap;">
-<a href="https://github.com/moujahed-dirar-hammo" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="cta_github">حساب GitHub</a>
-<a href="https://www.linkedin.com/in/moujahed-dirar-hammo" target="_blank" rel="noopener" class="btn" style="border: 1px solid rgba(255,255,255,0.2); color: #fff;">LinkedIn</a>
-</div>
- 
-</div>
-</section>
-</main>
-<script>
-
-    const translations = {
-
-      ar: {
-
-        lang: "ar",
-
-        dir: "rtl",
-
-        btn: "English",
-
-        nav_projects: "المشاريع",
-
-        nav_skills: "المهارات",
-
-        nav_contact: "التواصل",
-
-        badge: "مطور مشاريع ويب ومترجم",
-
-        hero_title: "أبني مواقع وتطبيقات ويب تفاعلية ومشاريع رقمية متكاملة.",
-
-        hero_desc: "أنا مجاهد حمو، أعمل على تطوير مشاريع الويب التفاعلية، وأنظمة الحجز والألعاب عبر المتصفح، إلى جانب خبرتي في الترجمة والعمل على مبادرات تعليمية ورقمية.",
-
-        cta_projects: "استعرض المشاريع",
-
-        cta_github: "حساب GitHub",
-
-        projects_title: "أبرز المشاريع والأعمال",
-
-        p1_tag: "لعبة ويب تفاعلية",
-
-        p1_title: "لعبة الحَكَم (Al-Hakam)",
-
-        p1_desc: "لعبة أسئلة وتحديات جماعية عبر الويب تضم إنشاء الغرف وقوائم الأصدقاء وجولات تنافسية.",
-
-        p2_tag: "موقع وحجز إلكتروني",
-
-        p2_title: "Washing Go",
-
-        p2_desc: "موقع تعريفي ونظام حجز وجدولة مواعيد لخدمة غسيل السيارات المتنقلة في عمّان.",
-
-        p3_tag: "مبادرة وتوثيق ومحتوى",
-
-        p3_title: "Translation Hub & Content",
-
-        p3_desc: "مبادرة ورش عمل تطبيقية في الترجمة وتحليل النصوص، بالإضافة إلى مشاريع ومحتوى رقمي وتحريري ثنائي اللغة.",
-
-        view_project: "رابط المشروع قريبًا ←",
-
-        more_details: "عرض على GitHub ←",
-
-        skills_title: "المهارات والأدوات",
-
-        contact_title: "تواصل معي",
-
-        contact_desc: "متاح لمشاريع الويب، التعاون، والمبادرات الرقمية واللغوية."
-
-      },
-
-      en: {
-
-        lang: "en",
-
-        dir: "ltr",
-
-        btn: "العربية",
-
-        nav_projects: "Projects",
-
-        nav_skills: "Skills",
-
-        nav_contact: "Contact",
-
-        badge: "Web Project Developer & Translator",
-
-        hero_title: "Building interactive web applications and practical digital projects.",
-
-        hero_desc: "I am Moujahed Hammo, developing interactive web projects, browser games, and booking flows alongside translation and educational/digital initiatives.",
-
-        cta_projects: "Explore Projects",
-
-        cta_github: "GitHub Profile",
-
-        projects_title: "Featured Work & Projects",
-
-        p1_tag: "Interactive Web Game",
-
-        p1_title: "Al-Hakam (الحَكَم)",
-
-        p1_desc: "Multiplayer browser trivia and challenge game featuring room creation, friend lists, and competitive rounds.",
-
-        p2_tag: "Web & Booking Flow",
-
-        p2_title: "Washing Go",
-
-        p2_desc: "Service website and automated scheduling flow for mobile car washing in Amman.",
-
-        p3_tag: "Initiative & Content",
-
-        p3_title: "Translation Hub & Content",
-
-        p3_desc: "Practical translation and text-analysis workshops alongside bilingual digital and editorial projects.",
-
-        view_project: "Project link coming soon →",
-
-        more_details: "View on GitHub →",
-
-        skills_title: "Skills & Tools",
-
-        contact_title: "Get in Touch",
-
-        contact_desc: "Open to web projects, collaboration, and digital or linguistic initiatives."
-
-      }
-
-    };
-
-    let currentLang = "ar";
-
-    const toggleBtn = document.getElementById("langToggle");
-
-    function applyLanguage(lang) {
-
-      currentLang = lang;
-
-      const dict = translations[lang];
-
-      document.documentElement.lang = dict.lang;
-
-      document.documentElement.dir = dict.dir;
-
-      toggleBtn.textContent = dict.btn;
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-
-        const key = el.getAttribute("data-i18n");
-
-        if (dict[key]) {
-
-          el.textContent = dict[key];
-
-        }
-
-      });
-
-    }
-
-    toggleBtn.addEventListener("click", () => {
-
-      applyLanguage(currentLang === "ar" ? "en" : "ar");
-
-    });
-</script>
 </body>
 </html>
-moujahed-dirar-hammo - Overview
-GitHub is where moujahed-dirar-hammo builds software.
- 
